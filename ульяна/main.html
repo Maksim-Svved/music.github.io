@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кодирование звуковой и аудиоинформации</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body>
+  <div class="presentation-container">
+    <div class="slide">
+      <h1 id="main-title">Кодирование звуковой и аудиоинформации</h1>
+      <p class="subtitle" id="subtitle">Основы цифровой обработки звука</p>
+      <div class="wave-container">
+        <div class="wave-visual">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Что такое звук?</h2>
+      <div class="content-box">
+        <h3>🔊 Физическая природа звука</h3>
+        <p>Звук — это механические колебания, распространяющиеся в упругой среде (воздухе, воде, твердых телах).</p>
+        <p><span class="highlight">Основные характеристики:</span></p>
+        <ul>
+          <li><strong>Частота</strong> — количество колебаний в секунду (Гц)</li>
+          <li><strong>Амплитуда</strong> — громкость звука</li>
+          <li><strong>Тембр</strong> — окраска звука</li>
+        </ul>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="emoji-icon">👂</div>
+          <h4>Диапазон слуха</h4>
+          <p>Человек слышит звуки от 20 Гц до 20 000 Гц</p>
+        </div>
+        <div class="info-card">
+          <div class="emoji-icon">🎼</div>
+          <h4>Музыкальные ноты</h4>
+          <p>Нота "Ля" первой октавы = 440 Гц</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Аналоговый и цифровой звук</h2>
+      <div class="content-box">
+        <h3>📊 Аналоговый звук</h3>
+        <p>Непрерывный сигнал, который изменяется плавно во времени. Примеры: виниловые пластинки, магнитофонные кассеты.</p>
+      </div>
+      <div class="content-box">
+        <h3>💾 Цифровой звук</h3>
+        <p>Дискретный сигнал, представленный в виде последовательности чисел. Используется в компьютерах, смартфонах, CD-дисках.</p>
+        <p><span class="highlight">Преимущества цифрового звука:</span></p>
+        <ul>
+          <li>Отсутствие искажений при копировании</li>
+          <li>Возможность обработки и редактирования</li>
+          <li>Компактное хранение</li>
+          <li>Легкая передача по сети</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Процесс оцифровки звука</h2>
+      <div class="content-box">
+        <h3>🎯 Дискретизация</h3>
+        <p>Процесс преобразования аналогового сигнала в цифровой включает два этапа:</p>
+        <ul>
+          <li><strong>Дискретизация по времени</strong> — измерение амплитуды сигнала через равные промежутки времени</li>
+          <li><strong>Квантование по уровню</strong> — округление измеренных значений до ближайших допустимых уровней</li>
+        </ul>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="emoji-icon">⏱️</div>
+          <h4>Частота дискретизации</h4>
+          <p>Количество измерений в секунду (Гц или кГц)</p>
+        </div>
+        <div class="info-card">
+          <div class="emoji-icon">🎚️</div>
+          <h4>Глубина кодирования</h4>
+          <p>Количество бит на один отсчет (8, 16, 24 бит)</p>
+        </div>
+      </div>
+      <div class="formula-box">
+        Частота дискретизации ≥ 2 × Максимальная частота звука<br>
+        <span style="font-size: 16px; color: #666;">(Теорема Котельникова-Найквиста)</span>
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Основные параметры</h2>
+      <div class="content-box">
+        <h3>📈 Частота дискретизации</h3>
+        <p><span class="highlight">Стандартные значения:</span></p>
+        <ul>
+          <li><strong>8 000 Гц</strong> — телефонная связь</li>
+          <li><strong>22 050 Гц</strong> — радиовещание</li>
+          <li><strong>44 100 Гц</strong> — Audio CD (стандарт)</li>
+          <li><strong>48 000 Гц</strong> — профессиональное аудио</li>
+          <li><strong>96 000 Гц</strong> — студийная запись</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>🎛️ Глубина кодирования</h3>
+        <ul>
+          <li><strong>8 бит</strong> — 256 уровней громкости</li>
+          <li><strong>16 бит</strong> — 65 536 уровней (CD качество)</li>
+          <li><strong>24 бит</strong> — 16 777 216 уровней (студийное качество)</li>
+        </ul>
+      </div>
+      <div class="formula-box">
+        Размер файла (байт) = Частота × Глубина/8 × Время × Каналы
+      </div>
+    </div>
+    <div class="slide">
+      <h2>Форматы аудиофайлов</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="emoji-icon">📀</div>
+          <h4>WAV</h4>
+          <p>Без сжатия, высокое качество, большой размер</p>
+        </div>
+        <div class="info-card">
+          <div class="emoji-icon">🎵</div>
+          <h4>MP3</h4>
+          <p>Сжатие с потерями, малый размер, популярный формат</p>
+        </div>
+        <div class="info-card">
+          <div class="emoji-icon">🎧</div>
+          <h4>FLAC</h4>
+          <p>Сжатие без потерь, среднее качество/размер</p>
+        </div>
+        <div class="info-card">
+          <div class="emoji-icon">🔊</div>
+          <h4>AAC</h4>
+          <p>Современное сжатие, лучше MP3 при том же размере</p>
+        </div>
+      </div>
+      <div class="content-box">
+        <h3>💡 Пример расчета</h3>
+        <p>Стерео запись длительностью 3 минуты с параметрами CD-качества:</p>
+        <p><strong>44 100 Гц × 16 бит/8 × 180 сек × 2 канала = 31 752 000 байт ≈ 30,3 МБ</strong></p>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
